@@ -27,10 +27,38 @@ services:
       retries: 5
       start_period: 30s
 
+  bookstack:
+    image: lscr.io/linuxserver/bookstack:version-v26.12
+    container_name: itsupport-bookstack
+    restart: unless-stopped
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Europe/Brussels}
+      APP_URL: ${BOOKSTACK_APP_URL:-http://localhost:8081}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${BOOKSTACK_DB_NAME:-bookstack}
+      DB_USER: ${BOOKSTACK_DB_USER:-bookstack_user}
+      DB_PASS: ${BOOKSTACK_DB_PASS:?BOOKSTACK_DB_PASS is required}
+    volumes:
+      - bookstack_data:/config
+    ports:
+      - "${BOOKSTACK_PORT:-8081}:80"
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+
 networks:
+  frontend:
+    driver: bridge
   backend:
     driver: bridge
     internal: true
 
 volumes:
   mariadb_data:
+  bookstack_data:
