@@ -52,6 +52,23 @@ services:
       db:
         condition: service_healthy
 
+  glpi:
+    image: glpi/glpi:11.0.14
+    container_name: itsupport-glpi
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Brussels}
+    volumes:
+      - glpi_data:/var/glpi
+    ports:
+      - "${GLPI_PORT:-8080}:80"
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      db:
+        condition: service_healthy
+
 networks:
   frontend:
     driver: bridge
@@ -62,3 +79,4 @@ networks:
 volumes:
   mariadb_data:
   bookstack_data:
+  glpi_data:
