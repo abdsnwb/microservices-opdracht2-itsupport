@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mariadb:11.7.2
+    container_name: itsupport-mariadb
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Brussels}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?MARIADB_ROOT_PASSWORD is required}
+      BOOKSTACK_DB_NAME: ${BOOKSTACK_DB_NAME:-bookstack}
+      BOOKSTACK_DB_USER: ${BOOKSTACK_DB_USER:-bookstack_user}
+      BOOKSTACK_DB_PASS: ${BOOKSTACK_DB_PASS:?BOOKSTACK_DB_PASS is required}
+      GLPI_DB_NAME: ${GLPI_DB_NAME:-glpi}
+      GLPI_DB_USER: ${GLPI_DB_USER:-glpi_user}
+      GLPI_DB_PASS: ${GLPI_DB_PASS:?GLPI_DB_PASS is required}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  backend:
+    driver: bridge
+    internal: true
+
+volumes:
+  mariadb_data:
