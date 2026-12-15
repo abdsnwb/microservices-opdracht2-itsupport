@@ -41,6 +41,11 @@ services:
       DB_DATABASE: ${BOOKSTACK_DB_NAME:-bookstack}
       DB_USER: ${BOOKSTACK_DB_USER:-bookstack_user}
       DB_PASS: ${BOOKSTACK_DB_PASS:?BOOKSTACK_DB_PASS is required}
+      MAIL_DRIVER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_FROM: wiki@itsupport.local
+      MAIL_FROM_NAME: "IT Support Wiki"
     volumes:
       - bookstack_data:/config
     ports:
@@ -69,6 +74,38 @@ services:
       db:
         condition: service_healthy
 
+  uptime-kuma:
+    image: louislam/uptime-kuma:1.23.16
+    container_name: itsupport-uptime-kuma
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Brussels}
+    volumes:
+      - uptime_kuma_data:/app/data
+    ports:
+      - "${UPTIME_KUMA_PORT:-3001}:3001"
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      - glpi
+      - bookstack
+      - mailpit
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: itsupport-mailpit
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Brussels}
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+    networks:
+      - frontend
+      - backend
+
 networks:
   frontend:
     driver: bridge
@@ -80,3 +117,4 @@ volumes:
   mariadb_data:
   bookstack_data:
   glpi_data:
+  uptime_kuma_data:
