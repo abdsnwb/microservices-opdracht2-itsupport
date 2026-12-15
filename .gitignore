@@ -1,0 +1,15 @@
+# Secrets en lokale omgeving (nooit committen)
+.env
+*.local.env
+
+# Backups en runtime bestanden
+backups/
+*.sql.gz
+*.tar.gz
+*.log
+
+# OS en editor bestanden
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
