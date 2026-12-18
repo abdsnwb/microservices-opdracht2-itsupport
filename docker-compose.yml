@@ -36,6 +36,7 @@ services:
       PGID: ${PGID:-1000}
       TZ: ${TZ:-Europe/Brussels}
       APP_URL: ${BOOKSTACK_APP_URL:-http://localhost:8081}
+      APP_KEY: ${BOOKSTACK_APP_KEY:?BOOKSTACK_APP_KEY is required}
       DB_HOST: db
       DB_PORT: 3306
       DB_DATABASE: ${BOOKSTACK_DB_NAME:-bookstack}
