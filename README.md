@@ -1,7 +1,7 @@
 # IT Support Stack (Opdracht 2 - Microservices)
 
-- **GitHub:** <VUL_IN_NA_PUSH_NAAR_GITHUB>
-- **Demo-video:** <VUL_IN_NA_UPLOAD_ONEDRIVE>
+- **GitHub:** https://github.com/abdsnwb/microservices-opdracht2-itsupport
+- **Demo-video:** [video_opdracht_2_microservices_abd_lamhamdi.mp4](https://studenthowest-my.sharepoint.com/:v:/r/personal/abd_lamhamdi_student_howest_be/_layouts/15/stream.aspx?id=%2Fpersonal%2Fabd%5Flamhamdi%5Fstudent%5Fhowest%5Fbe%2FDocuments%2FSNWB%2FSNWB%20S3%2FMicroservices%2FOpdrachten%2FOpdracht%202%20%2D%20Containerized%20IT%20support%20oplossing%2Fom%20in%20te%20dienen%2Fvideo%5Fopdracht%5F2%5Fmicroservices%5Fabd%5Flamhamdi%2Emp4&share=cQpL1JR14Ph8RJ%5Frv3Lvw1WWEgUDtkshEENizdjIVA0MB%2DOE9w)
 
 Deze Docker Compose opstelling levert een volledige IT support omgeving die met een enkel commando op elke Docker host opstart.
 
